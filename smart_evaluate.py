@@ -75,7 +75,11 @@ def _evaluate_chunks(chunk_paths):
     return per_chunk
 
 
-def process_file_smart(input_path, force_full=False):
+def process_file_smart(input_path, force_full=False, extra_meta=None):
+    """Evaluate an audio file and return a list of per-metric result rows.
+
+    extra_meta: optional dict of columns to prepend to every row (e.g. Language, Session ID).
+    """
     print(f"Processing {input_path}...")
 
     try:
@@ -121,6 +125,7 @@ def process_file_smart(input_path, force_full=False):
             status = 'PASS' if max_score >= threshold else 'FAIL'
 
             row = {
+                **(extra_meta or {}),
                 'Filename': filename,
                 'Metric': metric,
                 'Description': METRIC_DESCRIPTIONS.get(metric, ''),
